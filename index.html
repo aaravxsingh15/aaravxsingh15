@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aarav Singh - GitHub Animation</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background:#0d1117;
+    overflow:hidden;
+    color:white;
+}
+
+.container{
+    width:100vw;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+/* Background particles */
+.particle{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:#58a6ff;
+    border-radius:50%;
+    animation:float 8s linear infinite;
+    opacity:0.6;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-100vh);
+    }
+}
+
+/* Main Card */
+.card{
+    width:850px;
+    height:450px;
+    background:rgba(22,27,34,0.85);
+    border:1px solid #30363d;
+    border-radius:20px;
+    backdrop-filter:blur(15px);
+    padding:40px;
+    box-shadow:0 0 50px rgba(88,166,255,0.15);
+    position:relative;
+    overflow:hidden;
+}
+
+.glow{
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:#58a6ff;
+    filter:blur(120px);
+    opacity:0.1;
+    right:-100px;
+    top:-100px;
+}
+
+.terminal{
+    color:#58a6ff;
+    font-size:22px;
+    margin-bottom:20px;
+}
+
+.typing{
+    border-right:2px solid white;
+    white-space:nowrap;
+    overflow:hidden;
+    width:0;
+    animation:typing 4s steps(30) forwards,
+              blink .8s infinite;
+}
+
+@keyframes typing{
+    from{width:0;}
+    to{width:100%;}
+}
+
+@keyframes blink{
+    50%{border-color:transparent;}
+}
+
+.name{
+    font-size:55px;
+    font-weight:bold;
+    margin-top:20px;
+    animation:fadeUp 1s forwards;
+}
+
+.subtitle{
+    color:#8b949e;
+    font-size:22px;
+    margin-top:10px;
+}
+
+.path{
+    margin-top:40px;
+    font-size:28px;
+    line-height:60px;
+}
+
+.arrow{
+    color:#58a6ff;
+    margin-left:20px;
+}
+
+.tech{
+    margin-top:40px;
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.tag{
+    padding:10px 20px;
+    border:1px solid #30363d;
+    border-radius:50px;
+    background:#161b22;
+    animation:floatTag 3s ease-in-out infinite alternate;
+}
+
+@keyframes floatTag{
+    from{
+        transform:translateY(0px);
+    }
+    to{
+        transform:translateY(-10px);
+    }
+}
+
+.quote{
+    position:absolute;
+    bottom:40px;
+    right:40px;
+    color:#58a6ff;
+    font-size:20px;
+    font-weight:bold;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="glow"></div>
+
+        <div class="terminal">
+            <div class="typing">
+                $ whoami
+            </div>
+        </div>
+
+        <div class="name">
+            AARAV SINGH
+        </div>
+
+        <div class="subtitle">
+            Mathematics & Computing • JIIT Noida
+        </div>
+
+        <div class="path">
+            Mathematics
+            <span class="arrow">→</span><br>
+
+            Computing
+            <span class="arrow">→</span><br>
+
+            AI / ML
+            <span class="arrow">→</span><br>
+
+            Systems
+            <span class="arrow">→</span><br>
+
+            Quant Finance
+        </div>
+
+        <div class="tech">
+            <div class="tag">Python</div>
+            <div class="tag">C++</div>
+            <div class="tag">Machine Learning</div>
+            <div class="tag">Data Science</div>
+            <div class="tag">Algorithms</div>
+            <div class="tag">Quant</div>
+            <div class="tag">AI</div>
+        </div>
+
+        <div class="quote">
+            BUILD • LEARN • SHIP
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// Background particles
+
+for(let i=0;i<80;i++){
+
+    let p=document.createElement("div");
+    p.classList.add("particle");
+
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=(5+Math.random()*10)+"s";
+    p.style.opacity=Math.random();
+
+    document.getElementById("particles").appendChild(p);
+}
+
+</script>
+
+</body>
+</html>
