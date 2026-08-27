@@ -3,165 +3,685 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aarav Singh - GitHub Animation</title>
+
+<title>Aarav Singh | Mathematics × Computing</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family: 'Segoe UI', sans-serif;
+}
+
+html,body{
+    width:100%;
+    height:100%;
 }
 
 body{
-    background:#0d1117;
+    background:#05080d;
+    color:#f0f6fc;
+    font-family:Inter, sans-serif;
     overflow:hidden;
-    color:white;
 }
 
-.container{
-    width:100vw;
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    position:relative;
+/* =========================================================
+   BACKGROUND
+========================================================= */
+
+.background{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    background:
+        radial-gradient(circle at 50% 50%, rgba(31,111,235,.10), transparent 35%),
+        #05080d;
 }
 
-/* Background particles */
-.particle{
+.grid{
     position:absolute;
-    width:3px;
-    height:3px;
-    background:#58a6ff;
-    border-radius:50%;
-    animation:float 8s linear infinite;
-    opacity:0.6;
+    inset:-50%;
+    background-image:
+        linear-gradient(rgba(88,166,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(88,166,255,.035) 1px, transparent 1px);
+    background-size:60px 60px;
+    transform:perspective(600px) rotateX(60deg);
+    animation:gridMove 15s linear infinite;
 }
 
-@keyframes float{
-    from{
-        transform:translateY(100vh);
-    }
-    to{
-        transform:translateY(-100vh);
-    }
-}
-
-/* Main Card */
-.card{
-    width:850px;
-    height:450px;
-    background:rgba(22,27,34,0.85);
-    border:1px solid #30363d;
-    border-radius:20px;
-    backdrop-filter:blur(15px);
-    padding:40px;
-    box-shadow:0 0 50px rgba(88,166,255,0.15);
-    position:relative;
-    overflow:hidden;
+@keyframes gridMove{
+    from{transform:perspective(600px) rotateX(60deg) translateY(0);}
+    to{transform:perspective(600px) rotateX(60deg) translateY(60px);}
 }
 
 .glow{
     position:absolute;
-    width:300px;
-    height:300px;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    background:#1f6feb;
+    filter:blur(180px);
+    opacity:.08;
+    left:50%;
+    top:45%;
+    transform:translate(-50%,-50%);
+}
+
+/* particles */
+
+.particle{
+    position:absolute;
+    width:2px;
+    height:2px;
     background:#58a6ff;
-    filter:blur(120px);
-    opacity:0.1;
-    right:-100px;
-    top:-100px;
+    border-radius:50%;
+    opacity:.5;
+    animation:particleFloat linear infinite;
 }
 
-.terminal{
-    color:#58a6ff;
-    font-size:22px;
-    margin-bottom:20px;
+@keyframes particleFloat{
+    from{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+    20%{opacity:.5;}
+    80%{opacity:.5;}
+    to{
+        transform:translateY(-10vh);
+        opacity:0;
+    }
 }
 
-.typing{
-    border-right:2px solid white;
-    white-space:nowrap;
+/* =========================================================
+   MAIN
+========================================================= */
+
+.wrapper{
+    position:relative;
+    width:100%;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:25px;
+}
+
+.main-card{
+    width:min(1100px,94vw);
+    height:min(680px,90vh);
+    border:1px solid rgba(139,148,158,.25);
+    background:rgba(13,17,23,.78);
+    backdrop-filter:blur(20px);
+    border-radius:24px;
+    box-shadow:
+        0 30px 100px rgba(0,0,0,.5),
+        inset 0 1px rgba(255,255,255,.03);
+    position:relative;
     overflow:hidden;
-    width:0;
-    animation:typing 4s steps(30) forwards,
-              blink .8s infinite;
 }
 
-@keyframes typing{
-    from{width:0;}
-    to{width:100%;}
+/* top line */
+
+.top-line{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:1px;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        #58a6ff,
+        transparent
+    );
+    animation:lineMove 4s linear infinite;
+}
+
+@keyframes lineMove{
+    from{transform:translateX(-100%);}
+    to{transform:translateX(100%);}
+}
+
+/* =========================================================
+   SCENES
+========================================================= */
+
+.scene{
+    position:absolute;
+    inset:0;
+    padding:55px;
+    opacity:0;
+    transform:translateY(25px);
+    pointer-events:none;
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+}
+
+.scene.active{
+    opacity:1;
+    transform:translateY(0);
+    pointer-events:auto;
+}
+
+/* =========================================================
+   SCENE 1
+========================================================= */
+
+.terminal-header{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:50px;
+}
+
+.dot{
+    width:11px;
+    height:11px;
+    border-radius:50%;
+    background:#30363d;
+}
+
+.terminal-title{
+    margin-left:10px;
+    color:#8b949e;
+    font-family:"JetBrains Mono",monospace;
+    font-size:13px;
+}
+
+.command{
+    font-family:"JetBrains Mono",monospace;
+    color:#8b949e;
+    font-size:18px;
+}
+
+.command span{
+    color:#58a6ff;
+}
+
+.hero-name{
+    font-size:clamp(52px,8vw,100px);
+    font-weight:800;
+    letter-spacing:-5px;
+    line-height:.95;
+    margin:18px 0;
+    background:linear-gradient(
+        120deg,
+        #ffffff,
+        #58a6ff,
+        #ffffff
+    );
+    background-size:200%;
+    -webkit-background-clip:text;
+    color:transparent;
+    animation:shine 5s linear infinite;
+}
+
+@keyframes shine{
+    from{background-position:0%;}
+    to{background-position:200%;}
+}
+
+.hero-subtitle{
+    font-size:22px;
+    color:#8b949e;
+    max-width:700px;
+    line-height:1.6;
+}
+
+.hero-subtitle strong{
+    color:#c9d1d9;
+}
+
+.cursor{
+    display:inline-block;
+    width:8px;
+    height:22px;
+    background:#58a6ff;
+    margin-left:5px;
+    animation:blink .8s infinite;
 }
 
 @keyframes blink{
-    50%{border-color:transparent;}
+    50%{opacity:0;}
 }
 
-.name{
-    font-size:55px;
-    font-weight:bold;
-    margin-top:20px;
-    animation:fadeUp 1s forwards;
-}
-
-.subtitle{
+.status{
+    margin-top:40px;
+    display:flex;
+    align-items:center;
+    gap:10px;
     color:#8b949e;
-    font-size:22px;
+    font-family:"JetBrains Mono",monospace;
+    font-size:13px;
+}
+
+.status-dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#3fb950;
+    box-shadow:0 0 12px #3fb950;
+}
+
+/* =========================================================
+   SCENE 2 — JOURNEY
+========================================================= */
+
+.section-label{
+    color:#58a6ff;
+    font-family:"JetBrains Mono",monospace;
+    font-size:13px;
+    letter-spacing:2px;
+    margin-bottom:20px;
+}
+
+.section-title{
+    font-size:42px;
+    font-weight:700;
+    letter-spacing:-2px;
+}
+
+.journey{
+    margin-top:55px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:relative;
+}
+
+.journey-line{
+    position:absolute;
+    top:32px;
+    left:5%;
+    right:5%;
+    height:1px;
+    background:#30363d;
+}
+
+.journey-progress{
+    position:absolute;
+    top:32px;
+    left:5%;
+    width:90%;
+    height:1px;
+    background:linear-gradient(90deg,#58a6ff,#8957e5);
+    transform-origin:left;
+    animation:progress 4s ease forwards;
+}
+
+@keyframes progress{
+    from{transform:scaleX(0);}
+    to{transform:scaleX(1);}
+}
+
+.journey-item{
+    width:18%;
+    text-align:center;
+    position:relative;
+}
+
+.journey-circle{
+    width:64px;
+    height:64px;
+    margin:auto;
+    border:1px solid #30363d;
+    background:#0d1117;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#58a6ff;
+    font-family:"JetBrains Mono",monospace;
+    font-size:13px;
+    position:relative;
+    z-index:2;
+    transition:.3s;
+}
+
+.journey-item:hover .journey-circle{
+    border-color:#58a6ff;
+    box-shadow:0 0 30px rgba(88,166,255,.25);
+}
+
+.journey-name{
+    margin-top:18px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.journey-desc{
+    margin-top:7px;
+    color:#8b949e;
+    font-size:11px;
+}
+
+/* math */
+
+.formula{
+    position:absolute;
+    right:55px;
+    bottom:45px;
+    color:#30363d;
+    font-family:"JetBrains Mono",monospace;
+    font-size:15px;
+    transform:rotate(-5deg);
+}
+
+/* =========================================================
+   SCENE 3 — SKILLS
+========================================================= */
+
+.skills-grid{
+    margin-top:45px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.skill{
+    border:1px solid #30363d;
+    border-radius:14px;
+    padding:25px;
+    background:rgba(22,27,34,.65);
+    transition:.35s;
+    position:relative;
+    overflow:hidden;
+}
+
+.skill::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(88,166,255,.07),
+        transparent
+    );
+    transform:translateX(-100%);
+    transition:.5s;
+}
+
+.skill:hover::before{
+    transform:translateX(100%);
+}
+
+.skill:hover{
+    transform:translateY(-5px);
+    border-color:#58a6ff;
+}
+
+.skill-icon{
+    color:#58a6ff;
+    font-family:"JetBrains Mono",monospace;
+    font-size:14px;
+}
+
+.skill h3{
+    margin-top:15px;
+    font-size:18px;
+}
+
+.skill p{
+    margin-top:8px;
+    color:#8b949e;
+    font-size:13px;
+    line-height:1.5;
+}
+
+/* =========================================================
+   SCENE 4 — PROJECTS
+========================================================= */
+
+.projects{
+    margin-top:35px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.project{
+    border:1px solid #30363d;
+    border-radius:14px;
+    padding:23px;
+    background:#0d1117;
+    transition:.3s;
+}
+
+.project:hover{
+    border-color:#58a6ff;
+    transform:translateY(-4px);
+}
+
+.project-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.project h3{
+    font-size:17px;
+}
+
+.project-number{
+    color:#58a6ff;
+    font-family:"JetBrains Mono",monospace;
+    font-size:12px;
+}
+
+.project p{
+    color:#8b949e;
+    font-size:12px;
+    line-height:1.5;
     margin-top:10px;
 }
 
-.path{
-    margin-top:40px;
-    font-size:28px;
-    line-height:60px;
-}
-
-.arrow{
-    color:#58a6ff;
-    margin-left:20px;
-}
-
-.tech{
-    margin-top:40px;
+.project-tags{
     display:flex;
-    gap:15px;
+    gap:7px;
+    margin-top:15px;
     flex-wrap:wrap;
 }
 
-.tag{
-    padding:10px 20px;
+.project-tag{
+    font-family:"JetBrains Mono",monospace;
+    font-size:10px;
+    padding:5px 8px;
     border:1px solid #30363d;
-    border-radius:50px;
-    background:#161b22;
-    animation:floatTag 3s ease-in-out infinite alternate;
+    border-radius:5px;
+    color:#8b949e;
 }
 
-@keyframes floatTag{
-    from{
-        transform:translateY(0px);
-    }
-    to{
-        transform:translateY(-10px);
-    }
+/* =========================================================
+   SCENE 5 — FINAL
+========================================================= */
+
+.final{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    flex-direction:column;
 }
 
-.quote{
-    position:absolute;
-    bottom:40px;
-    right:40px;
+.final-small{
+    font-family:"JetBrains Mono",monospace;
     color:#58a6ff;
-    font-size:20px;
-    font-weight:bold;
+    font-size:14px;
+    letter-spacing:4px;
 }
 
-@keyframes fadeUp{
-    from{
-        opacity:0;
-        transform:translateY(30px);
+.final-name{
+    font-size:clamp(55px,9vw,105px);
+    font-weight:800;
+    letter-spacing:-5px;
+    margin:20px 0;
+}
+
+.final-line{
+    width:120px;
+    height:1px;
+    background:#58a6ff;
+    margin:10px 0 25px;
+}
+
+.final-description{
+    color:#8b949e;
+    font-size:18px;
+    max-width:650px;
+    line-height:1.7;
+}
+
+.final-motto{
+    margin-top:40px;
+    font-family:"JetBrains Mono",monospace;
+    font-size:14px;
+    color:#c9d1d9;
+    letter-spacing:4px;
+}
+
+.final-motto span{
+    color:#58a6ff;
+}
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.nav{
+    position:absolute;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    z-index:20;
+}
+
+.nav-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#30363d;
+    transition:.3s;
+}
+
+.nav-dot.active{
+    width:25px;
+    border-radius:10px;
+    background:#58a6ff;
+    box-shadow:0 0 15px rgba(88,166,255,.5);
+}
+
+.scene-counter{
+    position:absolute;
+    bottom:28px;
+    right:35px;
+    color:#484f58;
+    font-family:"JetBrains Mono",monospace;
+    font-size:11px;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:800px){
+
+    body{
+        overflow:auto;
     }
-    to{
-        opacity:1;
-        transform:translateY(0);
+
+    .wrapper{
+        padding:12px;
+    }
+
+    .main-card{
+        height:650px;
+        width:96vw;
+    }
+
+    .scene{
+        padding:35px 25px;
+    }
+
+    .hero-name{
+        font-size:52px;
+        letter-spacing:-3px;
+    }
+
+    .hero-subtitle{
+        font-size:17px;
+    }
+
+    .journey{
+        flex-direction:column;
+        gap:20px;
+        align-items:flex-start;
+        margin-left:10px;
+    }
+
+    .journey-line,
+    .journey-progress{
+        display:none;
+    }
+
+    .journey-item{
+        width:100%;
+        display:flex;
+        align-items:center;
+        text-align:left;
+        gap:15px;
+    }
+
+    .journey-circle{
+        width:45px;
+        height:45px;
+        min-width:45px;
+        margin:0;
+    }
+
+    .journey-name{
+        margin:0;
+    }
+
+    .journey-desc{
+        display:none;
+    }
+
+    .skills-grid{
+        grid-template-columns:1fr;
+        margin-top:30px;
+        gap:10px;
+    }
+
+    .skill{
+        padding:16px;
+    }
+
+    .skill p{
+        display:none;
+    }
+
+    .projects{
+        grid-template-columns:1fr;
+        margin-top:25px;
+    }
+
+    .project{
+        padding:17px;
+    }
+
+    .project p{
+        display:none;
+    }
+
+    .formula{
+        display:none;
     }
 }
 </style>
@@ -169,77 +689,549 @@ body{
 
 <body>
 
+<div class="background">
+    <div class="grid"></div>
+    <div class="glow"></div>
+</div>
+
 <div id="particles"></div>
 
-<div class="container">
+<div class="wrapper">
 
-    <div class="card">
+<div class="main-card">
 
-        <div class="glow"></div>
+<div class="top-line"></div>
 
-        <div class="terminal">
-            <div class="typing">
-                $ whoami
-            </div>
-        </div>
+<!-- =====================================================
+     SCENE 1
+===================================================== -->
 
-        <div class="name">
-            AARAV SINGH
-        </div>
+<section class="scene active" id="scene1">
 
-        <div class="subtitle">
-            Mathematics & Computing • JIIT Noida
-        </div>
+    <div class="terminal-header">
 
-        <div class="path">
-            Mathematics
-            <span class="arrow">→</span><br>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
 
-            Computing
-            <span class="arrow">→</span><br>
-
-            AI / ML
-            <span class="arrow">→</span><br>
-
-            Systems
-            <span class="arrow">→</span><br>
-
-            Quant Finance
-        </div>
-
-        <div class="tech">
-            <div class="tag">Python</div>
-            <div class="tag">C++</div>
-            <div class="tag">Machine Learning</div>
-            <div class="tag">Data Science</div>
-            <div class="tag">Algorithms</div>
-            <div class="tag">Quant</div>
-            <div class="tag">AI</div>
-        </div>
-
-        <div class="quote">
-            BUILD • LEARN • SHIP
+        <div class="terminal-title">
+            aarav@github — profile
         </div>
 
     </div>
 
+    <div class="command">
+        <span>aarav@github</span>:~$ whoami
+    </div>
+
+    <h1 class="hero-name">
+        AARAV<br>SINGH
+    </h1>
+
+    <p class="hero-subtitle">
+        Mathematics & Computing student at
+        <strong>JIIT Noida</strong>,
+        building at the intersection of
+        <strong>software, AI and quantitative finance.</strong>
+        <span class="cursor"></span>
+    </p>
+
+    <div class="status">
+        <span class="status-dot"></span>
+        currently building & learning
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SCENE 2
+===================================================== -->
+
+<section class="scene" id="scene2">
+
+    <div class="section-label">
+        01 / THE JOURNEY
+    </div>
+
+    <h2 class="section-title">
+        From mathematics to machines.
+    </h2>
+
+    <div class="journey">
+
+        <div class="journey-line"></div>
+        <div class="journey-progress"></div>
+
+        <div class="journey-item">
+
+            <div class="journey-circle">01</div>
+
+            <div>
+                <div class="journey-name">MATHEMATICS</div>
+                <div class="journey-desc">Foundations</div>
+            </div>
+
+        </div>
+
+        <div class="journey-item">
+
+            <div class="journey-circle">02</div>
+
+            <div>
+                <div class="journey-name">COMPUTING</div>
+                <div class="journey-desc">Algorithms</div>
+            </div>
+
+        </div>
+
+        <div class="journey-item">
+
+            <div class="journey-circle">03</div>
+
+            <div>
+                <div class="journey-name">AI / ML</div>
+                <div class="journey-desc">Intelligence</div>
+            </div>
+
+        </div>
+
+        <div class="journey-item">
+
+            <div class="journey-circle">04</div>
+
+            <div>
+                <div class="journey-name">SYSTEMS</div>
+                <div class="journey-desc">Engineering</div>
+            </div>
+
+        </div>
+
+        <div class="journey-item">
+
+            <div class="journey-circle">05</div>
+
+            <div>
+                <div class="journey-name">QUANT</div>
+                <div class="journey-desc">The goal</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="formula">
+        ∂f/∂x · ∇²f + Σ P(X=x)
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SCENE 3
+===================================================== -->
+
+<section class="scene" id="scene3">
+
+    <div class="section-label">
+        02 / WHAT I BUILD WITH
+    </div>
+
+    <h2 class="section-title">
+        Tools are just the beginning.
+    </h2>
+
+    <div class="skills-grid">
+
+        <div class="skill">
+            <div class="skill-icon">01 / CODE</div>
+            <h3>Python & C++</h3>
+            <p>
+                Algorithms, data structures,
+                automation and computational systems.
+            </p>
+        </div>
+
+        <div class="skill">
+            <div class="skill-icon">02 / INTELLIGENCE</div>
+            <h3>AI & Machine Learning</h3>
+            <p>
+                Predictive models, computer vision,
+                NLP and intelligent systems.
+            </p>
+        </div>
+
+        <div class="skill">
+            <div class="skill-icon">03 / DATA</div>
+            <h3>Data Science</h3>
+            <p>
+                Turning raw information into
+                useful decisions and insights.
+            </p>
+        </div>
+
+        <div class="skill">
+            <div class="skill-icon">04 / ENGINEERING</div>
+            <h3>Software Systems</h3>
+            <p>
+                APIs, dashboards, applications,
+                automation and scalable products.
+            </p>
+        </div>
+
+        <div class="skill">
+            <div class="skill-icon">05 / FINANCE</div>
+            <h3>Quantitative Finance</h3>
+            <p>
+                Mathematics, statistics,
+                markets and systematic thinking.
+            </p>
+        </div>
+
+        <div class="skill">
+            <div class="skill-icon">06 / MINDSET</div>
+            <h3>Build → Learn → Ship</h3>
+            <p>
+                Learn something. Build something.
+                Make it better. Repeat.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SCENE 4
+===================================================== -->
+
+<section class="scene" id="scene4">
+
+    <div class="section-label">
+        03 / SELECTED WORK
+    </div>
+
+    <h2 class="section-title">
+        Things I've built.
+    </h2>
+
+    <div class="projects">
+
+        <div class="project">
+
+            <div class="project-top">
+                <h3>LLM Cost Autopilot</h3>
+                <span class="project-number">01</span>
+            </div>
+
+            <p>
+                ML-powered model routing system
+                designed to balance cost, latency
+                and response quality.
+            </p>
+
+            <div class="project-tags">
+                <span class="project-tag">AI</span>
+                <span class="project-tag">ML</span>
+                <span class="project-tag">LLM</span>
+            </div>
+
+        </div>
+
+
+        <div class="project">
+
+            <div class="project-top">
+                <h3>RaceVision AI</h3>
+                <span class="project-number">02</span>
+            </div>
+
+            <p>
+                Computer vision system for Formula 1
+                race analysis, tracking and
+                race intelligence.
+            </p>
+
+            <div class="project-tags">
+                <span class="project-tag">YOLO</span>
+                <span class="project-tag">CV</span>
+                <span class="project-tag">Python</span>
+            </div>
+
+        </div>
+
+
+        <div class="project">
+
+            <div class="project-top">
+                <h3>Global Aviation Intelligence</h3>
+                <span class="project-number">03</span>
+            </div>
+
+            <p>
+                Interactive intelligence dashboard
+                exploring global aviation,
+                passenger traffic and operations.
+            </p>
+
+            <div class="project-tags">
+                <span class="project-tag">DATA</span>
+                <span class="project-tag">PYTHON</span>
+                <span class="project-tag">ANALYTICS</span>
+            </div>
+
+        </div>
+
+
+        <div class="project">
+
+            <div class="project-top">
+                <h3>Stock Price Prediction</h3>
+                <span class="project-number">04</span>
+            </div>
+
+            <p>
+                Machine learning experimentation
+                around financial time-series
+                prediction and modelling.
+            </p>
+
+            <div class="project-tags">
+                <span class="project-tag">ML</span>
+                <span class="project-tag">FINANCE</span>
+                <span class="project-tag">PYTHON</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SCENE 5
+===================================================== -->
+
+<section class="scene final" id="scene5">
+
+    <div class="final-small">
+        THIS IS ONLY THE BEGINNING
+    </div>
+
+    <div class="final-name">
+        AARAV<br>SINGH
+    </div>
+
+    <div class="final-line"></div>
+
+    <p class="final-description">
+        Mathematics × Computing × AI × Quantitative Finance
+    </p>
+
+    <div class="final-motto">
+        <span>BUILD</span>
+        &nbsp;•&nbsp;
+        LEARN
+        &nbsp;•&nbsp;
+        <span>SHIP</span>
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<div class="nav">
+
+    <div class="nav-dot active"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+
 </div>
+
+<div class="scene-counter">
+    01 / 05
+</div>
+
+</div>
+
+</div>
+
 
 <script>
 
-// Background particles
+/* =========================================================
+   PARTICLES
+========================================================= */
 
-for(let i=0;i<80;i++){
+const particleContainer =
+    document.getElementById("particles");
 
-    let p=document.createElement("div");
-    p.classList.add("particle");
+for(let i = 0; i < 90; i++){
 
-    p.style.left=Math.random()*100+"vw";
-    p.style.animationDuration=(5+Math.random()*10)+"s";
-    p.style.opacity=Math.random();
+    const particle =
+        document.createElement("div");
 
-    document.getElementById("particles").appendChild(p);
+    particle.className = "particle";
+
+    particle.style.left =
+        Math.random() * 100 + "vw";
+
+    particle.style.animationDuration =
+        (5 + Math.random() * 12) + "s";
+
+    particle.style.animationDelay =
+        (-Math.random() * 12) + "s";
+
+    particle.style.opacity =
+        Math.random() * .7;
+
+    particleContainer.appendChild(particle);
 }
+
+
+/* =========================================================
+   SCENE ENGINE
+========================================================= */
+
+const scenes =
+    document.querySelectorAll(".scene");
+
+const dots =
+    document.querySelectorAll(".nav-dot");
+
+const counter =
+    document.querySelector(".scene-counter");
+
+let currentScene = 0;
+
+const sceneDuration = 5000;
+
+function showScene(index){
+
+    scenes.forEach((scene,i)=>{
+
+        scene.classList.toggle(
+            "active",
+            i === index
+        );
+
+    });
+
+    dots.forEach((dot,i)=>{
+
+        dot.classList.toggle(
+            "active",
+            i === index
+        );
+
+    });
+
+    counter.textContent =
+        String(index + 1).padStart(2,"0")
+        + " / 05";
+
+    currentScene = index;
+}
+
+function nextScene(){
+
+    let next =
+        (currentScene + 1) % scenes.length;
+
+    showScene(next);
+}
+
+setInterval(
+    nextScene,
+    sceneDuration
+);
+
+
+/* =========================================================
+   CLICK NAVIGATION
+========================================================= */
+
+dots.forEach((dot,index)=>{
+
+    dot.addEventListener(
+        "click",
+        ()=>{
+            showScene(index);
+        }
+    );
+
+});
+
+
+/* =========================================================
+   KEYBOARD NAVIGATION
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if(event.key === "ArrowRight"){
+
+            showScene(
+                (currentScene + 1)
+                % scenes.length
+            );
+
+        }
+
+        if(event.key === "ArrowLeft"){
+
+            showScene(
+                (currentScene - 1 + scenes.length)
+                % scenes.length
+            );
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   MOUSE PARALLAX
+========================================================= */
+
+const card =
+    document.querySelector(".main-card");
+
+document.addEventListener(
+    "mousemove",
+    event => {
+
+        const x =
+            (event.clientX / window.innerWidth - .5);
+
+        const y =
+            (event.clientY / window.innerHeight - .5);
+
+        card.style.transform =
+            `perspective(1200px)
+             rotateY(${x * 2}deg)
+             rotateX(${y * -2}deg)`;
+
+    }
+);
+
+document.addEventListener(
+    "mouseleave",
+    ()=>{
+        card.style.transform =
+            "perspective(1200px) rotateY(0) rotateX(0)";
+    }
+);
 
 </script>
 
