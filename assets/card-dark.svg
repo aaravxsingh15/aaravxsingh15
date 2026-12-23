@@ -100,10 +100,10 @@
 <text x="553.8" y="478.0" class="d" textLength="382.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">─────────────────────────────────────────────────</text>
 <text x="452.4" y="496.5" class="k" textLength="46.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Repos:</text>
 <text x="507.0" y="496.5" class="d" textLength="397.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">...................................................</text>
-<text x="912.6" y="496.5" class="v" textLength="23.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve">100</text>
+<text x="912.6" y="496.5" class="v" textLength="23.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve">106</text>
 <text x="452.4" y="515.0" class="k" textLength="62.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Commits:</text>
 <text x="522.6" y="515.0" class="d" textLength="382.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">.................................................</text>
-<text x="912.6" y="515.0" class="v" textLength="23.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve">189</text>
+<text x="912.6" y="515.0" class="v" textLength="23.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve">193</text>
 <text x="452.4" y="533.5" class="k" textLength="156.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve">PRs merged upstream:</text>
 <text x="616.2" y="533.5" class="d" textLength="304.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">.......................................</text>
 <text x="928.2" y="533.5" class="v" textLength="7.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">2</text>
